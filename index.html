@@ -1546,6 +1546,22 @@ body::before {
   .server-news-card { animation:none; transition:none; }
 }
 
+#home-server-news .news-languages { flex-wrap:wrap; max-width:100%; }
+.home-kvk-briefing { margin-bottom:12px; border-color:#8a714e; background:#191d23; }
+.home-kvk-briefing-top { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:16px; }
+.home-kvk-briefing h3 { margin:5px 0 12px; color:var(--news-heading); font-size:clamp(21px,2.4vw,31px); line-height:1.18; }
+.home-kvk-briefing h4 { margin:12px 0 3px; color:#f0d4a4; font-size:15px; }
+.home-kvk-briefing p { margin:0 0 9px; }
+.home-kvk-podium { padding:8px 10px; border-inline-start:2px solid #d0a359; background:#33291d; color:#ffe7b8; }
+.home-kvk-averages { font-variant-numeric:tabular-nums; color:#efce99; }
+.home-kvk-nap { padding:12px 14px; background:#26353c; border-radius:8px; min-width:0; }
+.home-kvk-nap > a { color:#f1d6a1; }
+.home-kvk-table { margin-top:14px; }
+.home-kvk-table > summary { color:#ffdfaa; font-weight:700; }
+.home-kvk-table .tablewrap { margin-top:8px; }
+.home-kvk-table th,.home-kvk-table td { white-space:nowrap; }
+@container (max-width:690px) { .home-kvk-briefing-top { grid-template-columns:1fr; } }
+
 .kvk-inline-host { min-width:0; display:block; max-inline-size:100%; }
 .server-news-page > .kvk-inline-host { margin:24px 0; }
 .article.report > .body { min-width:0; }
@@ -4587,6 +4603,48 @@ function newsTile(item,lang) {
   </a>`;
 }
 
+const monthlyNapCopy={
+  ru:['Что изменилось в NAP','§ 0. Цикл KvK и рейтинг','KvK проходит в первые три недели месяца. Четвёртая неделя — перерыв. Складывают очки вклада за три недели и делят на 3. Пропущенная неделя даёт 0. Рейтинг и ТОП-3 действуют месяц.','§ 6. Города','После третьего KvK альянс №1 распределяет города на месяц между первыми 22 участниками рейтинга. Число мест зависит от состава участников. Фарм-альянсы исключены из этого подсчёта. Снятие фарм-статуса действует со следующего распределения.','Таблица рейтинга · 24 альянса','Полный текст NAP'],
+  en:['What changed in the NAP','§ 0. KvK cycle and ranking','KvK runs in the first three weeks of the month, followed by a break in week four. Add the three weekly contribution scores and divide by three. A missed week counts as zero. The ranking and top three stay in place for a month.','§ 6. Cities','After the third KvK, the No. 1 alliance distributes cities for one month among the top 22 members in the ranking. The number can vary with participation. Farming alliances are excluded, and a change from farming status takes effect at the next distribution.','Ranking table · 24 alliances','Full NAP text'],
+  ko:['NAP의 변경 사항','§ 0. KvK 주기와 순위','매월 첫 3주 동안 KvK를 진행하고 4주차에는 쉽니다. 3주간의 기여도 점수를 합산해 3으로 나눕니다. 불참한 주는 0점입니다. 순위와 TOP-3는 한 달간 유지합니다.','§ 6. 도시','3주차 KvK가 끝나면 1위 연맹이 참가 연맹 순위 상위 22곳에 도시를 한 달간 배분합니다. 참가 연맹에 따라 수는 달라질 수 있습니다. 농장 연맹은 제외되며 농장 지위 해제는 다음 배분부터 적용됩니다.','순위표 · 24개 연맹','NAP 전문'],
+  th:['สิ่งที่เปลี่ยนใน NAP','ข้อ 0 รอบ KvK และอันดับ','จัด KvK ในสามสัปดาห์แรกของเดือนและพักสัปดาห์ที่สี่ รวมคะแนนผลงานสามสัปดาห์แล้วหารด้วยสาม สัปดาห์ที่ขาดคิดเป็นศูนย์ อันดับและสามอันดับแรกมีผลหนึ่งเดือน','ข้อ 6 เมือง','หลังจบ KvK สัปดาห์ที่สาม กิลด์อันดับหนึ่งจัดสรรเมืองให้กิลด์สมาชิก 22 อันดับแรกเป็นเวลาหนึ่งเดือน จำนวนอาจเปลี่ยนตามผู้เข้าร่วม ไม่นับกิลด์ฟาร์ม และการยกเลิกสถานะฟาร์มมีผลในการจัดสรรครั้งถัดไป','ตารางอันดับ · 24 กิลด์','อ่าน NAP ฉบับเต็ม'],
+  pt:['O que mudou no NAP','§ 0. Ciclo do KvK e ranking','O KvK acontece nas três primeiras semanas do mês, com pausa na quarta. Some os pontos das três semanas e divida por três. Semana sem participação vale zero. O ranking e as três primeiras posições valem por um mês.','§ 6. Cidades','Após o terceiro KvK, a aliança nº 1 distribui cidades por um mês às 22 alianças participantes mais bem colocadas. A quantidade pode variar conforme a participação. Alianças de farm ficam de fora, e a saída dessa categoria só vale a partir da próxima distribuição.','Tabela de ranking · 24 alianças','Texto completo do NAP'],
+  pl:['Co zmieniło się w NAP','§ 0. Cykl KvK i ranking','KvK odbywa się w pierwszych trzech tygodniach miesiąca, a w czwartym jest przerwa. Punkty wkładu z trzech tygodni sumuje się i dzieli przez trzy. Za opuszczony tydzień przyznaje się zero punktów. Ranking i pierwsza trójka obowiązują przez miesiąc.','§ 6. Miasta','Po trzecim KvK sojusz nr 1 rozdziela miasta na miesiąc między 22 najwyżej sklasyfikowane sojusze uczestniczące. Liczba może zależeć od składu uczestników. Sojuszy farmiących się nie liczy. Zmiana tego statusu obowiązuje od następnego przydziału.','Tabela rankingu · 24 sojusze','Pełny tekst NAP'],
+  zh:['NAP 有哪些变化','第 0 条 · KvK 周期和排名','每月前三周举行 KvK，第四周休息。三周贡献分相加后除以 3，缺席的一周计 0 分。排名和前三名名单保持一个月。','第 6 条 · 城市','第三周 KvK 结束后，第一联盟按排名向前 22 个参赛成员联盟分配城市，有效期一个月。名额会随参与情况调整。农场联盟不计入，退出农场身份从下次分配开始生效。','排名表 · 24 个联盟','NAP 全文'],
+};
+
+function homeKvKBriefing(ranking,nap,report,lang) {
+  const [napTitle,cycleTitle,cycle,citiesTitle,cities,tableTitle,fullNap]=monthlyNapCopy[lang]||monthlyNapCopy.en;
+  const text=NEWS_LOCALES[lang];
+  const napSource=nap?.sourceUrls?.[lang]||nap?.sourceUrl;
+  const revision=nap?.id.slice(-10);
+  return `<article class="panel home-kvk-briefing">
+    <div class="home-kvk-briefing-top">
+      <section>
+        <time class="eyebrow" datetime="${e(ranking.date)}">${e(newsDate(ranking,lang))}</time>
+        <h3>${e(ranking.title[lang])}</h3>
+        ${ranking.paragraphs[lang].map((line,index)=>index===1?`<p class="home-kvk-podium"><strong>${e(line)}</strong></p>`:`<p>${e(line)}</p>`).join('')}
+        <p class="home-kvk-averages">${e(ranking.summary[lang])}</p>
+        <div class="buttons">
+          ${report?`<a class="button primary" href="${newsHref(lang,report.id)}">${e(report.title[lang])} →</a>`:''}
+          <a class="button compact" href="${safeURL(ranking.sourceUrl)}" target="_blank" rel="noopener noreferrer">${e(text.original)} ↗</a>
+        </div>
+      </section>
+      ${nap?`<section class="home-kvk-nap">
+        <time class="eyebrow" datetime="${e(revision)}">${e(newsDate({date:revision},lang))}</time>
+        <h3>${e(napTitle)}</h3>
+        <h4>${e(cycleTitle)}</h4><p>${e(cycle)}</p>
+        <h4>${e(citiesTitle)}</h4><p>${e(cities)}</p>
+        <a href="${safeURL(napSource)}" target="_blank" rel="noopener noreferrer">${e(fullNap)} ↗</a>
+      </section>`:''}
+    </div>
+    <details class="details home-kvk-table" open>
+      <summary>${e(tableTitle)}</summary>
+      ${rankingNewsDetails(ranking,lang)}
+    </details>
+  </article>`;
+}
+
 function homeServerNews(lang=homeNewsLang()) {
   const text=NEWS_LOCALES[lang],all=newsItems().filter(item=>!/\bLGN\b/i.test(item.title[lang]+' '+item.summary[lang]));
   const cards=[
@@ -4596,11 +4654,17 @@ function homeServerNews(lang=homeNewsLang()) {
     all.find(item=>item.kind==='rules')
   ].filter(Boolean).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
   if (!cards.length) return '';
+  const ranking=all[0]?.rankingRows?all[0]:null;
+  const nap=ranking&&all.find(item=>item.id.startsWith('nap-monthly-kvk-'));
+  const report=ranking&&all.find(item=>item.kind==='report');
+  const featured=new Set([ranking,nap,report].filter(Boolean).map(item=>item.id));
   const ids=new Set(cards.map(item=>item.id));
+  const tiles=[...cards,...all.filter(item=>!ids.has(item.id)&&item.kind!=='report')].filter(item=>!featured.has(item.id)).slice(0,4);
   return `<section class="server-news" id="home-server-news" lang="${lang}" aria-labelledby="server-news-title">
     <div class="server-news-heading"><h2 id="server-news-title">${e(text.title)}</h2>
       ${newsLanguageChoice(lang,'home')}<a href="${newsHref(lang)}">${e(text.all)} →</a></div>
-    <div class="server-news-grid">${[...cards,...all.filter(item=>!ids.has(item.id)&&item.kind!=='report')].slice(0,4).map(item=>newsTile(item,lang)).join('')}</div>
+    ${ranking?homeKvKBriefing(ranking,nap,report,lang):''}
+    ${tiles.length?`<div class="server-news-grid">${tiles.map(item=>newsTile(item,lang)).join('')}</div>`:''}
   </section>`;
 }
 
