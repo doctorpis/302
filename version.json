@@ -4,5 +4,37 @@
   "source_fetched_at": "2026-12-18T02:55:41.046741+00:00",
   "lessons": 28,
   "public_records": 56,
-  "sha256": "fe820fa0e7b578a799414f856ab0a214284b4206d29889f66adf6c641275479a"
+  "sha256": "57936579b501cc74f9a0b18674b64dc1ef26868d3c29abd5caaa26909fbe46e8",
+  "tolyanNotices": [
+    {
+      "id": "news-nap-minister-appointments-2026-12-14",
+      "title": "NAP § 7: очередь на назначение министров",
+      "revision": "3b3f9a4f2c3dd5bf9554c334985825cbbe2af2280b0901ef6dccc863cb728423",
+      "route": "#news/ru/nap-minister-appointments-2026-12-14"
+    },
+    {
+      "id": "news-nap-monthly-kvk-2026-12-06",
+      "title": "NAP обновлён: месячный рейтинг и города",
+      "revision": "226d25a9a8c77633b59c6501a5836943cb60eeb369e7a602cda28c6e7fe7ad7d",
+      "route": "#news/ru/nap-monthly-kvk-2026-12-06"
+    },
+    {
+      "id": "news-ranking-62847d30-8d06-4f0c-b350-e8f8d73c367f",
+      "title": "Ноябрьский рейтинг альянсов KvK",
+      "revision": "57e621afb35ff23283b57d61835f31204995b03d11a781eb3a866355cffe9ced",
+      "route": "#news/ru/ranking-62847d30-8d06-4f0c-b350-e8f8d73c367f"
+    },
+    {
+      "id": "news-king-rotation-2026-11-22",
+      "title": "Обновили порядок смены короля",
+      "revision": "de7f4dd03142fc108e08ca724cc8896dc068bd96ad70fcada3a9c896ddc2aa4e",
+      "route": "#news/ru/king-rotation-2026-11-22"
+    },
+    {
+      "id": "news-farm-status-asg-2026-11-22",
+      "title": "ASG исключён из списка фарм-альянсов",
+      "revision": "8a87c1f858a9fd17718c62b939e28807394c11bfd2ea9a54dce47ba8138ace44",
+      "route": "#news/ru/farm-status-asg-2026-11-22"
+    }
+  ]
 }
