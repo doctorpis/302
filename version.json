@@ -1,11 +1,17 @@
 {
   "edition": "ASYLUM HQ",
   "version": 2,
-  "source_fetched_at": "2026-12-18T02:55:41.046741+00:00",
+  "source_fetched_at": "2026-12-20T20:58:46.189057+00:00",
   "lessons": 28,
-  "public_records": 56,
-  "sha256": "253079c4c00c33a7a6f0684d75a29435e7fc3cb8fb5a746783b16b6f46e1d69a",
+  "public_records": 57,
+  "sha256": "ead20a5676f44b4259e5b7f498185e929785ea7db2a43161cce11a4cafdea9c4",
   "tolyanNotices": [
+    {
+      "id": "news-nap-contribution-2026-12-20",
+      "title": "NAP § 0. Как определяют места в ТОП-3",
+      "revision": "f8c6950267a9b954e5e5a83d8fbc4375eadc128afb518a9e54c494e9bb3d5a8e",
+      "route": "#news/ru/nap-contribution-2026-12-20"
+    },
     {
       "id": "news-nap-minister-appointments-2026-12-14",
       "title": "NAP § 7: очередь на назначение министров",
