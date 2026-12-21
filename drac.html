@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#14171d">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-nFECDDvOPrNRSXGCNlZpQ24JGchw7jkhpk3I0Aatc9c='; style-src 'unsafe-inline'; connect-src https://crzarnnfvujkbjklcpuq.supabase.co; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>DRAC · Штаб альянса</title><style>:root {
+  color-scheme: dark;
+  --bg: #101318; --panel: #1b2028; --raised: #232a33; --line: #39414c;
+  --ink: #f0eee7; --muted: #a9afb8; --gold: #f4cb86; --red: #df7069;
+  --blue: #8fbffa; --green: #a0dbbb;
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body { margin: 0; color: var(--ink); background: radial-gradient(ellipse at 85% 0%,#422b2580,transparent 58%),var(--bg); min-height: 100dvh }
+a { color: var(--gold); text-decoration: none }
+button,input,textarea,select { font: inherit }
+button { cursor: pointer; color: var(--ink); background: var(--raised); border: 1px solid var(--line); border-radius: 9px; padding: 10px 15px; font-size: .94rem; font-weight: 650 }
+button:hover { border-color: var(--gold) }
+button:disabled { opacity: .48; cursor: default }
+button.primary { background: linear-gradient(135deg,#fbd595,#d39852); border-color: #efc783; color: #281c10 }
+button.danger { color: #ffaba3; border-color: #74433f }
+button.ghost { background: transparent }
+input,textarea,select { width: 100%; color: var(--ink); background: #10151b; border: 1px solid var(--line); border-radius: 8px; padding: 11px 12px; min-height: 44px }
+input:focus,textarea:focus,select:focus { outline: 2px solid #cfaa71; outline-offset: 1px }
+textarea { resize: vertical; min-height: 88px }
+input[type=checkbox],input[type=radio] { width: auto; min-height: auto; accent-color: var(--gold) }
+label.field { display: grid; gap: 5px; margin: 12px 0 }
+.field span { color: var(--muted); font-size: .86rem; font-weight: 600 }
+h1,h2,h3,p { margin: 0 }
+h1 { font-size: clamp(1.7rem,3.8vw,2.7rem); line-height: 1.12; letter-spacing: -.025em }
+h2 { font-size: 1.18rem; margin-bottom: 12px }
+h3 { font-size: 1rem }
+small,.muted { color: var(--muted); font-size: .85rem }
+.wrap { max-width: 1280px; margin: auto; padding: 0 24px 70px }
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 20px 0; border-bottom: 1px solid #4f453b }
+.brand { display: flex; gap: 12px; align-items: center }
+.crest { border: 1px solid #a87b4e; width: 44px; height: 50px; border-radius: 13px 13px 21px 21px; display: grid; place-items: center; background: #3a201e; font-size: 25px; color: var(--gold) }
+.brand strong { font-size: 1.2rem; letter-spacing: .13em; color: var(--gold) }
+.brand small { display: block; font-size: .73rem; letter-spacing: .07em }
+.account { display: flex; gap: 10px; align-items: center; text-align: right }
+.account strong,.account small { display: block; overflow-wrap:anywhere }
+.nav { display: flex; gap: 6px; padding: 10px 0; margin-bottom: 14px; overflow-x: auto; scrollbar-width: thin; position: sticky; top: 0; z-index: 3; background: #14171df2; backdrop-filter: blur(12px); border-bottom: 1px solid var(--line) }
+.nav button { white-space: nowrap; flex: 0 0 auto; border-color: transparent; background: transparent }
+.nav button.active { background: #383027; color: var(--gold); border-color: #746044 }
+.hero { border: 1px solid #71563e; border-radius: 15px; padding: clamp(19px,3vw,34px); background: linear-gradient(120deg,#382421,#20232a 75%); margin-bottom: 17px; display: flex; align-items: center; justify-content: space-between; gap: 16px }
+.hero p { color: #d7d0c6; margin-top: 10px; max-width: 62ch }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 13px; padding: clamp(14px,2.3vw,22px); min-width: 0 }
+.grid { display: grid; gap: 14px }
+.two { grid-template-columns: repeat(2,minmax(0,1fr)) }
+.main-grid { grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); align-items: start }
+.row { display: flex; align-items: center; flex-wrap: wrap; gap: 9px }
+.between { justify-content: space-between }
+.stack { display: grid; gap: 12px }
+.divider { height: 1px; border: 0; background: var(--line); margin: 16px 0 }
+.login { max-width: 450px; margin: 42px auto }
+.tabs { display:flex; gap:8px; margin: 16px 0 }
+.tabs button { flex: 1 }
+.tabs .active { color: var(--gold); border-color: #8e6e45 }
+.login h1 { font-size: 2rem }
+.login p { margin: 10px 0 }
+.login .submit { width: 100%; margin-top: 10px }
+.hint { color: var(--muted); font-size: .87rem; margin-top: 8px }
+.error { color: #ff9a91; white-space: pre-wrap }
+.success { color: var(--green) }
+.status { min-height: 1.4em; margin: 8px 0; font-size: .9rem }
+#status:empty { display: none }
+#status:not(:empty) { position: sticky; bottom: 10px; z-index: 4; background: #10151bf5; border: 1px solid var(--line); padding: 10px 14px; border-radius: 9px; box-shadow: 0 8px 30px #0005 }
+.pill { border: 1px solid #585e65; color: #d8dfe5; border-radius: 20px; padding: 3px 9px; display: inline-block; font-size: .78rem; font-weight: 650; white-space: nowrap }
+.pill.gold { border-color: #9c764c; color: var(--gold); background: #362d22 }
+.pill.green { border-color: #4a8064; color: var(--green); background: #1c3429 }
+.pill.red { border-color: #8b5350; color: #ffaaa1; background: #392524 }
+.pill.blue { border-color: #4f769f; color: var(--blue); background: #24354b }
+.empty { color: var(--muted); padding: 18px 0; text-align: center }
+.schedule { display: grid; gap: 9px }
+.event { display: grid; grid-template-columns: 90px minmax(0,1fr); gap: 13px; align-items: start; padding: 13px 0; border-bottom: 1px solid var(--line) }
+.event:last-child { border-bottom: 0 }
+.event-time { color: var(--gold); font-weight: 700; font-size: 1rem }
+.event-time small { display: block; font-weight: normal }
+.event-body { white-space: pre-wrap; overflow-wrap: anywhere; color: #d6d7dc; margin-top: 5px; font-size: .94rem }
+.news { padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: #202630 }
+.news.unread { border-left: 3px solid var(--gold) }
+.news h3 { overflow-wrap: anywhere }
+.news .row { margin-top: 10px }
+.time-option { display: flex; align-items: center; gap: 9px; border-radius: 9px; padding: 12px; background: #242a33; border: 1px solid var(--line) }
+.time-option:has(input:checked) { border-color: var(--gold); background: #3d3126 }
+.time-option input { margin: 0; flex: none }
+.time-option strong { display: block }
+.power-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px }
+.week { display: flex; align-items:center; gap: 8px }
+.week strong { min-width: 10ch; text-align: center }
+.board { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; align-items: start }
+.admin-board { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; align-items:start }
+.column { background: #151a22; border: 1px solid var(--line); border-radius: 12px; min-height: 150px; overflow: hidden }
+.column .colhead { padding: 14px; background: #2a3039; display:flex; justify-content:space-between; align-items:center; gap: 7px }
+.column.a .colhead { background: #512e2c; color: #ffd1c9 }
+.column.b .colhead { background: #253e5a; color: #b7d8ff }
+.column .list { padding: 9px; display: grid; gap: 8px }
+.player { border: 1px solid #414a55; background: #242a33; border-radius: 8px; padding: 11px; min-width:0 }
+.player strong { overflow-wrap:anywhere }
+.player p { font-size:.84rem; color: #c4c9d0; overflow-wrap: anywhere }
+.player .row { margin-top: 9px }
+.player button { flex: 1; padding: 6px 9px; font-size: .8rem }
+.player[draggable=true] { cursor: grab }
+.column.drop { outline: 2px dashed var(--gold); outline-offset: 2px }
+.team-total { padding: 10px 14px; border-bottom: 1px solid var(--line); font-size: .82rem; color: var(--muted) }
+.table-wrap { overflow-x: auto }
+table { border-collapse: collapse; width:100%; min-width:550px }
+th,td { text-align:left; border-bottom:1px solid var(--line); padding:11px 8px; vertical-align: middle }
+th { color: var(--muted); font-size:.77rem; text-transform: uppercase; letter-spacing:.03em }
+td { overflow-wrap:anywhere; font-size:.9rem }
+.toolbar { background:#1b2028; display:flex; align-items:center; flex-wrap:wrap; gap:9px; justify-content:space-between; padding:12px; border:1px solid var(--line); border-radius:10px; margin:12px 0 }
+.toolbar input { width:auto; flex:1; min-width:140px }
+.notice-banner { border:1px solid #71563e; background:#392c23; padding:13px; border-radius:10px; margin-bottom:13px; color: #ffe2b7 }
+.loading { padding:30px 0; text-align:center; color:var(--muted) }
+dialog { color:var(--ink); background:var(--panel); border:1px solid var(--line); border-radius:13px; width:min(580px,calc(100% - 24px)); max-height:calc(100dvh - 26px); overflow:auto; padding:20px }
+dialog::backdrop { background:#07090dbb }
+@media(max-width:850px) {
+  .main-grid,.two { grid-template-columns:1fr }
+  .admin-board { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .board { grid-template-columns:1fr 1fr }
+  .board .column.unassigned { grid-column:1/-1 }
+}
+@media(max-width:520px) {
+  .wrap { padding:0 12px 44px }
+  .topbar { padding:12px 0; gap:8px }
+  .crest { height:40px;width:34px;font-size:20px }
+  .brand { gap:8px }
+  .brand strong { font-size:1rem }
+  .brand small { font-size:.63rem }
+  .account { gap:6px; font-size:.8rem }
+  .account button { padding:8px }
+  .hero { display:block }
+  .hero .row { margin-top:12px }
+  .nav { display:grid; grid-template-columns:repeat(auto-fit,minmax(104px,1fr)); gap:3px; margin-bottom:10px; padding:7px 0 }
+  .nav button { padding:9px 5px; font-size:.77rem; white-space:normal; line-height:1.2 }
+  .panel { padding:13px }
+  .board { grid-template-columns:1fr }
+  .admin-board { grid-template-columns:1fr }
+  .board .column.unassigned { grid-column:auto }
+  .event { grid-template-columns:74px minmax(0,1fr);gap:10px }
+  .login { margin:20px 0 }
+  .toolbar { align-items:stretch }
+  .toolbar button { flex:1 }
+}
+</style></head>
+<body><main class="wrap"><header class="topbar"><a href="./" class="brand"><div class="crest" aria-hidden="true">♞</div><div><strong>DRAC</strong><small>ШТАБ АЛЬЯНСА · 302</small></div></a><div class="account" id="account"></div></header>
+<nav class="nav" id="navigation" aria-label="Разделы штаба" hidden></nav>
+<div id="app"><p class="loading">Открываем штаб…</p></div><p id="status" role="status" aria-live="polite"></p></main>
+<dialog id="editor"></dialog><script>'use strict';
+const API = 'https://crzarnnfvujkbjklcpuq.supabase.co/functions/v1/drac-crm';
+const SESSION_KEY = 'drac-crm-session-v1';
+const root = document.querySelector('#app');
+const accountBox = document.querySelector('#account');
+const nav = document.querySelector('#navigation');
+const statusBox = document.querySelector('#status');
+const eventTypes = {siege:'Осада нежити',canyon:'Завоевание каньона',hunt:'Охотничий бой',elixir:'Гонка эликсиров',kvk:'KvK',other:'Другое событие'};
+const roleNames = {member:'Участник',r4:'R4',owner:'Владелец'};
+const actionNames = {register:'Заявка на доступ',claim:'Активация владельца',member_status:'Изменение доступа',apply:'Заявка на гонку',withdraw:'Отмена заявки',assign:'Распределение',publish:'Публикация состава',save_entry:'Объявление / событие',archive_entry:'В архив'};
+const teamNames = {A:'A · 14:00 МСК',B:'Б · 23:00 МСК',reserve:'Резерв',both:'Оба времени',null:'Не распределён'};
+const escape = value => String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+const dateLabel = value => value ? new Date(value+'T12:00:00Z').toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Moscow'}) : '';
+const mskDate = value => value?new Date(value).toLocaleString('ru-RU',{timeZone:'Europe/Moscow',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
+const localDate = value => value?new Date(value).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
+const timeLabel = value => new Date(value).toLocaleTimeString('ru-RU',{timeZone:'Europe/Moscow',hour:'2-digit',minute:'2-digit'});
+const num = x => Number(x).toLocaleString('ru-RU',{maximumFractionDigits:2});
+const powersLabel = powers => (powers||[]).map((value,index)=>`${index+1}: ${num(value)} кк`).join(' · ');
+const sum = powers => (powers||[]).reduce((total,p)=>total+Number(p),0);
+const stored = () => {try{return sessionStorage.getItem(SESSION_KEY)||'';}catch{return '';}};
+let token=stored(), data=null, section='home', friday=null, mode='login', draft=new Map(), dirty=false, busy=false;
+let bootCode = /^#activate=([a-f0-9]{64})$/.exec(location.hash)?.[1]||'';
+if(bootCode) { mode='claim'; history.replaceState(null,'',location.pathname+location.search); }
+function setToken(next) {
+  token=next;
+  try { if(next)sessionStorage.setItem(SESSION_KEY,next);else sessionStorage.removeItem(SESSION_KEY); }catch {}
+}
+const staff = () => ['owner','r4'].includes(data?.me?.role)&&data?.me?.status==='active';
+const active = () => data?.me?.status==='active';
+const isCurrent = () => data.friday===data.currentFriday;
+function message(text,error=false) {
+  statusBox.textContent=text;
+  statusBox.className='status '+(error?'error':'success');
+}
+async function api(action,payload={}) {
+  const headers={'Content-Type':'application/json'};
+  if(token)headers.Authorization='Bearer '+token;
+  let response;
+  try{response=await fetch(API,{method:'POST',headers,body:JSON.stringify({action,...payload}),cache:'no-store',credentials:'omit'});}
+  catch { throw new Error('Нет связи со штабом. Проверьте интернет.'); }
+  const result=await response.json().catch(()=>({error:'Сервер штаба не отвечает.'}));
+  if(!response.ok){
+    if(result.code==='auth'){setToken('');data=null;render();}
+    const error=new Error(result.error||'Не удалось выполнить действие.');
+    error.code=result.code;throw error;
+  }
+  return result;
+}
+async function refresh({quiet=false}={}) {
+  const next=await api('state',friday?{friday}:{});
+  data=next;
+  if(next.friday)friday=next.friday;
+  if(!dirty)draft=new Map((next.applications||[]).map(app=>[app.member_id,app.team||null]));
+  if(!quiet)render();
+  return next;
+}
+async function mutate(action,payload,success) {
+  if(busy)return;
+  busy=true;
+  try {
+    await api(action,payload);
+    dirty=false;
+    await refresh();
+    message(success||'Сохранено.');
+  } catch(error) {
+    message(error.message,true);
+  } finally { busy=false; }
+}
+function button(text,action,style='',attrs='') {
+  return `<button type="button" class="${style}" data-action="${action}" ${attrs}>${escape(text)}</button>`;
+}
+function pill(text,className='') {return `<span class="pill ${className}">${escape(text)}</span>`;}
+function empty(text) {return `<p class="empty">${escape(text)}</p>`;}
+
+function renderAccess() {
+  nav.hidden=true;
+  accountBox.innerHTML='';
+  const title=mode==='claim'?'Активация владельца DRAC':mode==='register'?'Вступить в штаб DRAC':'Закрытый штаб DRAC';
+  root.innerHTML=`<article class="panel login">
+    <h1>${title}</h1>
+    <p class="muted">Новости, события и составы альянса DRAC доступны после подтверждения.</p>
+    ${mode==='claim'?'':`<div class="tabs">${button('Вход','login',mode==='login'?'active':'')}${button('Регистрация','register',mode==='register'?'active':'')}</div>`}
+    <form id="auth-form">
+      <label class="field"><span>Игровой ник</span><input name="nick" autocomplete="username" minlength="2" maxlength="40" required ${mode==='claim'?'value="pis" readonly':''}></label>
+      <label class="field"><span>PIN-код · 6–12 цифр</span><input name="pin" type="password" inputmode="numeric" pattern="[0-9]{6,12}" minlength="6" maxlength="12" autocomplete="${mode==='login'?'current-password':'new-password'}" required></label>
+      ${mode==='register'?'<label class="field"><span>Роль в альянсе</span><select name="role" required><option value="member">Участник (R1–R3)</option><option value="r4">R4 (управляющий состав)</option></select></label><p class="hint">Обычных участников подтверждает руководство R4. Заявки R4 подтверждает владелец штаба.</p>':''}
+      <button class="primary submit" type="submit">${mode==='login'?'Войти':mode==='claim'?'Активировать доступ':'Отправить заявку'}</button>
+    </form>
+  </article>`;
+}
+function renderPending() {
+  nav.hidden=true;
+  const revoked=data.me.status==='revoked';
+  root.innerHTML=`<article class="panel login"><h1>${revoked?'Доступ приостановлен':'Заявка отправлена'}</h1>
+    <p><strong>${escape(data.me.nick)}</strong> · ${roleNames[data.me.role]}</p>
+    <p class="muted">${revoked?'Обратитесь к руководству DRAC.':data.me.role==='r4'?'Подтверждение заявки ожидается от владельца штаба.':'Подтверждение заявки ожидается от одного из управляющих R4.'}</p>
+    ${button('Проверить статус','refresh','primary')}
+  </article>`;
+}
+function newsCard(entry,controls=false) {
+  return `<article class="news ${entry.unread?'unread':''}">
+    <div class="row between"><h3>${escape(entry.title)}</h3>${entry.published?(entry.unread?pill('Новое','gold'):''):pill('Черновик','gold')}</div>
+    ${entry.kind==='event'? `<div class="hint">${escape(eventTypes[entry.event_type])} · ${mskDate(entry.starts_at)} МСК</div>`:''}
+    ${entry.body?`<p class="event-body">${escape(entry.body)}</p>`:''}
+    <div class="row between"><small>${escape(entry.editor)} · ${mskDate(entry.updated_at)} МСК</small>
+    <div class="row">${entry.unread?button('Прочитано','read','ghost',`data-id="${entry.id}"`):''}
+    ${controls?button('Изменить','edit-entry','',`data-id="${entry.id}"`)+button('Архив','archive','danger',`data-id="${entry.id}"`):''}</div></div>
+  </article>`;
+}
+function schedule() {
+  const events=data.entries.filter(e=>e.published&&e.kind==='event'&&Date.parse(e.starts_at)>=Date.now()-3*3600000);
+  const marker=data.currentFriday;
+  const automatic=[
+    {title:'Гонка эликсиров · команда A',starts_at:marker+'T11:00:00Z',description:'14:00 МСК · заявки и состав DRAC'},
+    {title:'Гонка эликсиров · команда Б',starts_at:marker+'T20:00:00Z',description:'23:00 МСК · заявки и состав DRAC'}
+  ].filter(e=>Date.parse(e.starts_at)>=Date.now()-3*3600000);
+  const rows=[...events,...automatic].sort((a,b)=>a.starts_at.localeCompare(b.starts_at));
+  return rows.map(e=>`<article class="event"><div class="event-time">${timeLabel(e.starts_at)}<small>${new Date(e.starts_at).toLocaleDateString('ru-RU',{day:'numeric',month:'short',timeZone:'Europe/Moscow'})} · МСК</small></div><div><h3>${escape(e.title)}</h3><div class="hint">Местное время ${escape(localDate(e.starts_at))}</div><p class="event-body">${escape(e.body||e.description||'')}</p>${e.id?(e.unread?button('Прочитано','read','ghost',`data-id="${e.id}"`):''):button('К гонке','race')}</div></article>`).join('')||empty('Ближайшие события пока не назначены.');
+}
+function currentTeam() {
+  return data.published.find(x=>x.member_id===data.me.id);
+}
+function home() {
+  const unseen=data.entries.filter(e=>e.unread&&e.published);
+  const selected=currentTeam();
+  return `<section class="hero"><div><h1>Штаб альянса DRAC</h1><p>Ближайшие события, объявления руководства и готовность к гонке эликсиров.</p></div><div class="row">${button('Гонка эликсиров','race','primary')}${staff()?button('Новое объявление','new-entry'):''}</div></section>
+    <div class="grid main-grid">
+      <div class="stack">
+        <section class="panel"><div class="row between"><h2>Ближайшие события</h2><small>Московское время</small></div><div class="schedule">${schedule()}</div></section>
+        <section class="panel"><div class="row between"><h2>Гонка эликсиров</h2>${pill(dateLabel(data.currentFriday),'gold')}</div>
+        <p>${data.friday!==data.currentFriday?'Откройте гонку текущей недели.':selected?'Ваш состав · '+escape(teamNames[selected.team]):data.myApplication?'Заявка принята, ждём распределения.':'Выберите удобное время и укажите мощь отрядов.'}</p>
+        <div class="row" style="margin-top:13px">${button('Открыть гонку','race','primary')}${staff()?button('Распределить','manage-race'):''}</div></section>
+      </div>
+      <section class="panel"><div class="row between"><h2>Лента альянса</h2>${unseen.length?pill(unseen.length+' новых','gold'):''}</div>
+        <div class="stack">${data.entries.filter(e=>e.published).map(e=>newsCard(e)).join('')||empty('Объявлений пока нет.')}</div></section>
+    </div>`;
+}
+function publishedBoard() {
+  if(!data.publishedAt)return empty('Руководство ещё не опубликовало распределение на эту пятницу.');
+  const columns=['A','B','reserve'];
+  return `<div class="hint" style="margin-bottom:10px">Обновлено ${mskDate(data.publishedAt)} МСК</div><div class="board">${columns.map(team=>{
+    const entries=data.published.filter(i=>i.team===team);
+    return `<div class="column ${team==='A'?'a':team==='B'?'b':''}"><div class="colhead"><strong>${teamNames[team]}</strong>${pill(entries.length+' чел.')}</div>
+      <div class="team-total">${num(entries.reduce((total,x)=>total+sum(x.powers),0))} кк · сумма отрядов</div>
+      <div class="list">${entries.map(item=>`<article class="player"><strong>${escape(item.nick)}</strong> ${item.member_id===data.me.id?pill('Вы','gold'):''}<p>${powersLabel(item.powers)}</p></article>`).join('')||empty('Состав пуст')}</div></div>`;
+  }).join('')}</div>`;
+}
+function race() {
+  const app=data.myApplication;
+  const wanted=app?.preferred||'A';
+  return `<section class="hero"><div><h1>Гонка эликсиров</h1><p>Каждую пятницу. Укажите время и мощь каждого отряда в миллионах.</p></div><div class="week">${button('‹','prev-week','ghost','aria-label="Предыдущая пятница"')}<strong>${dateLabel(data.friday)}</strong>${button('›','next-week','ghost','aria-label="Следующая пятница"')}</div></section>
+    ${!isCurrent()?'<div class="notice-banner">Вы просматриваете другую неделю. '+button('Ближайшая пятница','current-week')+'</div>':''}
+    <div class="grid main-grid">
+      <section class="panel"><div class="row between"><h2>Моя заявка</h2>${app?pill('Подана','green'):pill('Не подана')}</div>
+      <form id="application-form">
+        <div class="stack">${['A','B','both'].map(key=>`<label class="time-option"><input type="radio" name="preferred" value="${key}" ${wanted===key?'checked':''}><span><strong>${teamNames[key]}</strong><small>${key==='A'?'Команда А':key==='B'?'Команда Б':'Могу участвовать в любой из двух команд'}</small></span></label>`).join('')}</div>
+        <div class="power-fields">${Array.from({length:5},(_,i)=>`<label class="field"><span>Отряд ${i+1} · кк</span><input name="power${i+1}" inputmode="decimal" placeholder="${i===0?'16.7':i===1?'12':'—'}" value="${escape(app?.powers?.[i]??'')}" ${i===0?'required':''}></label>`).join('')}</div>
+        <label class="field"><span>Комментарий для R4 (необязательно)</span><textarea name="note" maxlength="500" placeholder="Например, могу опоздать на 5 минут">${escape(app?.note||'')}</textarea></label>
+        <div class="row"><button type="submit" class="primary">${app?'Обновить заявку':'Подать заявку'}</button>${app?button('Отозвать','withdraw','danger'):''}</div>
+        <p class="hint">Состав увидят все подтверждённые участники после публикации R4.</p>
+      </form></section>
+      <section class="panel"><div class="row between"><h2>Моё распределение</h2></div>
+      ${currentTeam()?`<h1>${escape(teamNames[currentTeam().team])}</h1><p class="hint">${escape(powersLabel(currentTeam().powers))}</p>`:empty(app?'Распределение ещё не опубликовано для вас.':'Подайте заявку, чтобы попасть в состав.')}
+      ${staff()?button('Управление составами','manage-race','primary'):''}</section>
+    </div>
+    <section class="panel" style="margin-top:14px"><h2>Опубликованные составы</h2>${publishedBoard()}</section>`;
+}
+function playerCard(app) {
+  const team=draft.get(app.member_id);
+  return `<article class="player" draggable="true" data-player="${app.member_id}">
+    <div class="row between"><strong>${escape(app.nick)}</strong>${pill(teamNames[app.preferred],app.preferred==='A'?'red':app.preferred==='B'?'blue':'gold')}</div>
+    <p>${escape(powersLabel(app.powers))} · ${num(sum(app.powers))} кк всего</p>${app.note?`<p>${escape(app.note)}</p>`:''}
+    <div class="row">${[null,'A','B','reserve'].filter(value=>value!==team&&(value===null||value==='reserve'||app.preferred==='both'||value===app.preferred)).map(value=>button(value==='A'?'В А':value==='B'?'В Б':value==='reserve'?'Резерв':'Снять','set-team','',`data-player="${app.member_id}" data-team="${value||''}"`)).join('')}</div></article>`;
+}
+function raceManager() {
+  const apps=data.applications||[];
+  const groups=[null,'A','B','reserve'];
+  return `<section class="hero"><div><h1>Распределение гонки</h1><p>Перетаскивайте карточки или используйте кнопки. Игроки увидят состав после публикации.</p></div>
+    <div class="week">${button('‹','prev-week','ghost','aria-label="Предыдущая пятница"')}<strong>${dateLabel(data.friday)}</strong>${button('›','next-week','ghost','aria-label="Следующая пятница"')}</div></section>
+    <div class="toolbar"><div class="row">${pill('Заявки · '+apps.length,'gold')}${pill((apps.filter(a=>draft.get(a.member_id)==null).length)+' без команды')}${dirty?pill('Есть изменения','red'):''}</div>
+      <div class="row">${button('Сохранить черновик','save-teams')}${button('Опубликовать составы','publish','primary')}</div></div>
+    <div class="admin-board">
+      ${groups.map(team=>{
+        const players=apps.filter(x=>draft.get(x.member_id)===team);
+        return `<section class="column ${team==='A'?'a':team==='B'?'b':'unassigned'}" data-drop-team="${team||''}">
+          <div class="colhead"><strong>${escape(teamNames[team])}</strong>${pill(players.length+' чел.')}</div>
+          <div class="team-total">Суммарная мощь ${num(players.reduce((total,x)=>total+sum(x.powers),0))} кк</div>
+          <div class="list">${players.map(playerCard).join('')||empty('Нет игроков')}</div></section>`;
+      }).join('')}
+    </div>
+    <section class="panel" style="margin-top:14px"><h2>Последняя опубликованная версия</h2>${publishedBoard()}</section>`;
+}
+function entriesPage() {
+  return `<section class="hero"><div><h1>События и объявления</h1><p>Создавайте задания, время сборов и важные новости для всех подтверждённых DRAC.</p></div>
+    <div class="row">${button('Создать объявление','new-entry','primary')}${button('Добавить событие','new-event')}</div></section>
+    <div class="grid two"><section class="panel"><h2>Календарь</h2><div class="stack">${data.entries.filter(e=>e.kind==='event').map(e=>newsCard(e,true)).join('')||empty('Нет событий.')}</div></section>
+    <section class="panel"><h2>Объявления</h2><div class="stack">${data.entries.filter(e=>e.kind==='news').map(e=>newsCard(e,true)).join('')||empty('Нет объявлений.')}</div></section></div>`;
+}
+function membersPage() {
+  const members=data.members||[];
+  return `<section class="hero"><div><h1>Участники DRAC</h1><p>Подтверждение доступа и управление составом штаба.</p></div>${pill(members.filter(m=>m.status==='pending').length+' ожидают','gold')}</section>
+    <section class="panel table-wrap"><table><thead><tr><th>Ник</th><th>Роль</th><th>Статус</th><th>Действие</th></tr></thead><tbody>
+      ${members.map(m=>{
+        const canManage=m.id!==data.me.id&&m.role!=='owner'&&(m.role==='member'||data.me.role==='owner');
+        return `<tr><td><strong>${escape(m.nick)}</strong></td><td>${roleNames[m.role]}</td><td>${pill(m.status==='active'?'Подтверждён':m.status==='pending'?'Ожидает':'Отозван',m.status==='active'?'green':m.status==='pending'?'gold':'red')}</td>
+          <td>${canManage?(m.status==='active'?button('Отозвать','member-status','danger',`data-id="${m.id}" data-next="revoked"`):button('Подтвердить','member-status','primary',`data-id="${m.id}" data-next="active"`)+(m.status==='pending'?button('Отклонить','member-status','danger',`data-id="${m.id}" data-next="revoked"`):'')):m.role==='r4'&&m.status==='pending'?'Подтверждает владелец':'—'}</td></tr>`;
+      }).join('')}</tbody></table></section>`;
+}
+function journalDetail(item) {
+  const d=item.detail||{};
+  if(item.action==='member_status')return d.nick+' · '+roleNames[d.role]+' · '+(d.to==='active'?'подтверждён':'доступ отозван');
+  if(item.action==='assign')return d.nick+' · '+(teamNames[d.from]||'Без команды')+' → '+(teamNames[d.to]||'Без команды');
+  if(item.action==='apply')return dateLabel(d.friday)+' · '+teamNames[d.preferred]+' · '+powersLabel(d.powers);
+  if(item.action==='publish')return dateLabel(d.friday)+' · '+d.players+' игроков';
+  if(item.action==='save_entry')return d.title+' · '+(d.published?'опубликовано':'черновик');
+  return d.title|| (d.friday?dateLabel(d.friday):roleNames[d.role]||'');
+}
+function journalPage() {
+  return `<section class="hero"><div><h1>Журнал изменений</h1><p>Последние действия участников и руководства.</p></div></section><section class="panel table-wrap"><table><thead><tr><th>Время (МСК)</th><th>Кто</th><th>Действие</th><th>Подробности</th></tr></thead><tbody>
+    ${data.journal.map(j=>`<tr><td>${mskDate(j.happened_at)}</td><td>${escape(j.actor)}</td><td>${escape(actionNames[j.action]||j.action)}</td><td>${escape(journalDetail(j))}${j.detail?.previous||j.detail?.current?`<details><summary class="muted">История изменений</summary>${j.detail.previous?`<p class="event-body">Было: ${escape(j.detail.previous.body??powersLabel(j.detail.previous.powers))}</p>`:''}${j.detail.current?`<p class="event-body">Стало: ${escape(j.detail.current.body)}</p>`:''}</details>`:''}</td></tr>`).join('')}</tbody></table>${data.journal.length?'':empty('Записей пока нет.')}${data.journal.length>=200&&!data.journalComplete?button('Загрузить предыдущие записи','older-journal'):''}</section>`;
+}
+const pages={home,race,'manage-race':raceManager,entries:entriesPage,members:membersPage,journal:journalPage};
+function render() {
+  if(!data){renderAccess();return;}
+  accountBox.innerHTML=`<div><strong>${escape(data.me.nick)}</strong><small>${roleNames[data.me.role]}</small></div>${button('Выйти','logout','ghost')}`;
+  if(!active()){renderPending();return;}
+  if(!staff()&&!['home','race'].includes(section))section='home';
+  const tabs=[['home','Обзор'],['race','Гонка']];
+  if(staff())tabs.push(['manage-race','Распределение'],['entries','События и новости'],['members','Доступ'],['journal','Журнал']);
+  nav.hidden=false;
+  nav.innerHTML=tabs.map(([key,label])=>button(label,key,section===key?'active':'')).join('');
+  root.innerHTML=pages[section]();
+}
+function eventDateValue(value) {
+  return value?new Date(Date.parse(value)+3*3600000).toISOString().slice(0,16):'';
+}
+function showEntry(entry,kind='news') {
+  const isEvent=(entry?.kind||kind)==='event';
+  const dlg=document.querySelector('#editor');
+  dlg.innerHTML=`<form id="entry-form">
+    <div class="row between"><h2>${entry?'Редактировать':isEvent?'Новое событие':'Новое объявление'}</h2>${button('×','close-dialog','ghost','aria-label="Закрыть"')}</div>
+    <input type="hidden" name="id" value="${entry?.id||''}"><input type="hidden" name="expected" value="${entry?.revision||0}"><input type="hidden" name="kind" value="${isEvent?'event':'news'}">
+    ${isEvent?`<label class="field"><span>Тип события</span><select name="eventType">${Object.entries(eventTypes).map(([v,label])=>`<option value="${v}" ${entry?.event_type===v?'selected':''}>${label}</option>`).join('')}</select></label>
+    <label class="field"><span>Начало · МСК</span><input type="datetime-local" name="startsAt" value="${eventDateValue(entry?.starts_at)}" required></label>`:''}
+    <label class="field"><span>Заголовок</span><input name="title" value="${escape(entry?.title||'')}" maxlength="160" required></label>
+    <label class="field"><span>Текст</span><textarea name="body" maxlength="8000" rows="6">${escape(entry?.body||'')}</textarea></label>
+    <label class="time-option"><input type="checkbox" name="published" ${entry?.published?'checked':''}><span>Опубликовать для всего альянса</span></label>
+    <div class="row" style="margin-top:15px"><button type="submit" class="primary">Сохранить</button>${button('Отмена','close-dialog')}</div>
+    <p id="entry-status" class="status error" role="status"></p></form>`;
+  dlg.showModal();
+}
+function setTeam(id,team) {
+  const app=data.applications?.find(x=>x.member_id===id);
+  if(!app)return;
+  if(['A','B'].includes(team)&&app.preferred!=='both'&&app.preferred!==team){
+    message('Игрок указал другое время. Выберите его время или резерв.',true);return;
+  }
+  draft.set(id,team);dirty=true;render();
+}
+function assignments() {return [...draft].map(([id,team])=>({id,team}));}
+function preventLoss() {return !dirty||confirm('Есть несохранённое распределение. Перейти без сохранения?');}
+async function changePage(next,resetWeek=false) {
+  if(!preventLoss())return;
+  dirty=false;section=next;
+  if(resetWeek)friday=data.currentFriday;
+  try{await refresh();message('');}catch(error){message(error.message,true);}
+}
+document.addEventListener('click',async event=>{
+  const control=event.target.closest('button[data-action]');
+  if(!control||busy)return;
+  const action=control.dataset.action;
+  if(action==='register'||action==='login'){mode=action;render();message('');return;}
+  if(action==='logout'){
+    try {await api('logout');}catch {}
+    setToken('');data=null;dirty=false;section='home';friday=null;mode='login';render();message('');return;
+  }
+  if(action==='refresh'){try{await refresh();}catch(error){message(error.message,true);}return;}
+  if(Object.hasOwn(pages,action)){await changePage(action,action==='home');return;}
+  if(['prev-week','next-week','current-week'].includes(action)){
+    if(!preventLoss())return;
+    dirty=false;
+    const day=new Date(data.friday+'T00:00:00Z');
+    day.setUTCDate(day.getUTCDate()+(action==='prev-week'?-7:7));
+    friday=action==='current-week'?data.currentFriday:day.toISOString().slice(0,10);
+    try{await refresh();}catch(error){message(error.message,true);}return;
+  }
+  if(action==='set-team'){setTeam(control.dataset.player,control.dataset.team||null);return;}
+  if(action==='save-teams'||action==='publish'){
+    if(action==='publish'&&!confirm('Опубликовать текущий состав для всего подтверждённого альянса?'))return;
+    await mutate(action==='publish'?'publish':'assign',{friday,expected:data.revision,assignments:assignments()},action==='publish'?'Составы опубликованы.':'Черновик сохранён.');return;
+  }
+  if(action==='withdraw'&&confirm('Отозвать заявку на эту пятницу?')){
+    await mutate('withdraw',{friday,expected:data.myApplication?.revision||0},'Заявка отозвана.');return;
+  }
+  if(action==='read'){await mutate('read',{id:control.dataset.id},'');return;}
+  if(action==='older-journal'){
+    try {
+      const older=await api('journal_page',{before:Number(data.journal.at(-1).id)});
+      data.journal.push(...older);data.journalComplete=older.length<200;render();
+    }catch(error){message(error.message,true);}
+    return;
+  }
+  if(action==='member-status'){
+    if(control.dataset.next==='revoked'&&!confirm('Отозвать доступ участника к закрытому штабу?'))return;
+    await mutate('member_status',{id:control.dataset.id,status:control.dataset.next},'Доступ обновлён.');return;
+  }
+  if(action==='new-entry'||action==='new-event'){showEntry(null,action==='new-event'?'event':'news');return;}
+  if(action==='edit-entry'){showEntry(data.entries.find(x=>x.id===control.dataset.id));return;}
+  if(action==='close-dialog'){document.querySelector('#editor').close();return;}
+  if(action==='archive'){
+    const entry=data.entries.find(x=>x.id===control.dataset.id);
+    if(entry&&confirm('Убрать запись из текущих объявлений?'))await mutate('archive_entry',{id:entry.id,expected:entry.revision},'Запись в архиве.');
+  }
+});
+document.addEventListener('submit',async event=>{
+  const form=event.target;
+  if(!['auth-form','application-form','entry-form'].includes(form.id))return;
+  event.preventDefault();
+  if(busy)return;
+  const values=Object.fromEntries(new FormData(form));
+  if(form.id==='auth-form'){
+    busy=true;
+    const submit=form.querySelector('button[type=submit]');
+    submit.disabled=true;
+    try{
+      const payload={nick:values.nick,pin:values.pin};
+      if(mode==='register')payload.role=values.role;
+      if(mode==='claim')payload.code=bootCode;
+      const result=await api(mode,payload);
+      setToken(result.token);bootCode='';mode='login';
+      await refresh();message('');
+    }catch(error){message(error.message,true);}
+    finally{busy=false;submit.disabled=false;form.querySelector('[name=pin]').value='';}
+  }else if(form.id==='application-form'){
+    let powers=[];
+    for(let i=1;i<=5;i++){
+      const value=values['power'+i].trim();
+      if(!value)continue;
+      if(!/^\d{1,4}(?:[.,]\d{1,2})?$/.test(value)||Number(value.replace(',','.'))<=0){message('Введите мощь отрядов в миллионах, например 16,7 или 12.',true);return;}
+      if(powers.length!==i-1){message('Заполните отряды по порядку, без пропусков.',true);return;}
+      powers.push(Number(value.replace(',','.')));
+    }
+    await mutate('apply',{friday,preferred:values.preferred,powers,note:values.note.trim(),expected:data.myApplication?.revision||0},'Заявка сохранена.');
+  }else {
+    busy=true;
+    const dialog=document.querySelector('#editor');
+    try {
+      const payload={id:values.id||null,expected:Number(values.expected),kind:values.kind,title:values.title.trim(),
+        body:values.body,eventType:values.kind==='event'?values.eventType:'',startsAt:values.kind==='event'?new Date(values.startsAt+':00+03:00').toISOString():null,
+        published:values.published==='on'};
+      await api('save_entry',payload);dialog.close();await refresh();message('Запись сохранена.');
+    } catch(error){document.querySelector('#entry-status').textContent=error.message;}
+    finally{busy=false;}
+  }
+});
+document.addEventListener('dragstart',event=>{
+  const player=event.target.closest('[draggable=true][data-player]');
+  if(player){event.dataTransfer.setData('text/plain',player.dataset.player);event.dataTransfer.effectAllowed='move';}
+});
+document.addEventListener('dragover',event=>{
+  const column=event.target.closest('[data-drop-team]');
+  if(column){event.preventDefault();column.classList.add('drop');}
+});
+document.addEventListener('dragleave',event=>{
+  const column=event.target.closest('[data-drop-team]');
+  if(column&&!column.contains(event.relatedTarget))column.classList.remove('drop');
+});
+document.addEventListener('drop',event=>{
+  const column=event.target.closest('[data-drop-team]');
+  if(column){event.preventDefault();column.classList.remove('drop');setTeam(event.dataTransfer.getData('text/plain'),column.dataset.dropTeam||null);}
+});
+window.addEventListener('beforeunload',event=>{if(dirty){event.preventDefault();event.returnValue='';}});
+async function init(){
+  if(bootCode){setToken('');render();return;}
+  if(token){
+    try{await refresh();return;}catch(error){if(token){root.innerHTML=`<div class="panel login"><h2>Связь со штабом</h2><p class="error">${escape(error.message)}</p>${button('Повторить','refresh','primary')}${button('Выйти','logout')}</div>`;return;}}
+  }
+  render();
+}
+init();
+setInterval(()=>{
+  // Keep the overview and pending screen current without overwriting an editor.
+  if(!token||busy||dirty||document.hidden||document.querySelector('#editor').open||document.activeElement?.matches('input,textarea,select'))return;
+  if(!data||data.me.status!=='active'||section==='home')refresh().catch(error=>message(error.message,true));
+},45000);
+</script></body></html>
