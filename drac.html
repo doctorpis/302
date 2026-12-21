@@ -2,7 +2,7 @@
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#14171d">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oJtOhNerb3uHWFQ7E/azwiraHR3sT81lkOYsAjk3Wns='; style-src 'unsafe-inline'; connect-src https://crzarnnfvujkbjklcpuq.supabase.co; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0PTS3uP1hKH7vva7CWXUPnc+WhaTNS9JahQpPenQ8Go='; style-src 'unsafe-inline'; connect-src https://crzarnnfvujkbjklcpuq.supabase.co; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>DRAC · Штаб альянса</title><style>:root {
   color-scheme: dark;
   --bg: #101318; --panel: #1b2028; --raised: #232a33; --line: #39414c;
@@ -115,8 +115,77 @@ td { overflow-wrap:anywhere; font-size:.9rem }
 .loading { padding:30px 0; text-align:center; color:var(--muted) }
 dialog { color:var(--ink); background:var(--panel); border:1px solid var(--line); border-radius:13px; width:min(580px,calc(100% - 24px)); max-height:calc(100dvh - 26px); overflow:auto; padding:20px }
 dialog::backdrop { background:#07090dbb }
+.command-console,.member-console { display:grid; gap:16px; padding-top:20px; }
+.command-header { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:6px 0 2px }
+.command-header h1 { font-size:clamp(1.65rem,3vw,2.4rem); margin-top:3px }
+.console-label { font-size:.72rem; color:var(--gold); font-weight:750; letter-spacing:.12em }
+.console-stats { display:grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap:10px }
+.stat-card { text-align:left; position:relative; background:linear-gradient(145deg,#282b33,#1b2028); padding:14px 16px; display:grid; gap:1px; min-width:0; border-radius:11px }
+.stat-card>span:first-child { font-size:.85rem; color:#d5d6d5; font-weight:650 }
+.stat-card>strong { font-size:2rem; line-height:1.13; color:var(--gold); font-variant-numeric:tabular-nums }
+.stat-card>small { font-size:.76rem; font-weight:400; padding-right:8px; overflow-wrap:anywhere }
+.stat-card.attention { background:linear-gradient(145deg,#433227,#262329); border-color:#997047 }
+.stat-arrow { position:absolute; top:11px; right:12px; color:var(--muted); font-size:.83rem }
+.command-top { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:14px; align-items:start }
+.control-panel { scroll-margin-top:12px; }
+.control-heading { display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px; margin-bottom:13px }
+.control-heading h2 { margin:0; font-size:1.13rem }
+.control-heading .hint { margin:3px 0 0 }
+.control-empty { background:#151a20; border:1px dashed #3c4650; border-radius:9px; padding:14px; color:var(--muted); font-size:.9rem; margin-bottom:10px }
+.access-link { margin:0 0 11px }
+.event-buttons { display:grid; gap:7px; grid-template-columns:repeat(2,minmax(0,1fr)) }
+.event-buttons button { text-align:left; padding:11px 12px; display:flex; justify-content:space-between; align-items:center; min-height:47px; font-size:.88rem; gap:7px }
+.event-buttons span { color:var(--gold); font-size:1.17rem }
+.event-buttons button:last-child { grid-column:1/-1 }
+.member-list { display:grid; gap:6px }
+.member-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:11px 0; border-top:1px solid var(--line); min-width:0 }
+.member-row:first-child { border-top:0 }
+.member-name { display:grid; gap:3px; flex:1; min-width:115px; overflow-wrap:anywhere }
+.member-row button { padding:7px 10px; font-size:.82rem }
+.control-details { margin-top:12px; border:1px solid var(--line); border-radius:9px; background:#161b22 }
+.control-details>summary { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px; cursor:pointer; padding:13px; list-style:none }
+.control-details>summary::-webkit-details-marker { display:none }
+.control-details>summary strong::before { content:'▸'; display:inline-block; margin-right:8px; color:var(--gold) }
+.control-details[open]>summary strong::before { content:'▾' }
+.control-details>summary small { font-size:.77rem }
+.detail-body { padding:12px 13px; border-top:1px solid var(--line) }
+.own-application { max-width:650px }
+.journal-list { display:grid; gap:0 }
+.journal-row { display:grid; grid-template-columns:105px minmax(0,1fr); gap:12px; padding:12px 0; border-bottom:1px solid var(--line) }
+.journal-row:last-child { border-bottom:0 }
+.journal-time { font-size:.76rem; color:var(--muted) }
+.journal-row strong { font-size:.91rem; overflow-wrap:anywhere }
+.journal-row .hint { margin-top:3px; overflow-wrap:anywhere }
+.member-console { max-width:860px; margin:auto }
+.compact-race { border-color:#766044 }
+.compact-race .control-heading { margin-bottom:8px;align-items:center }
+.week-mini button { padding:5px 12px; min-height:36px }
+.application-status { display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:9px 0 14px; border-bottom:1px solid var(--line); margin-bottom:13px }
+.compact-application { max-width:680px }
+.form-step { display:flex; justify-content:space-between; align-items:center; gap:8px; margin:9px 0 7px; color:var(--ink); font-size:.9rem }
+.form-step small { font-size:.78rem }
+.squad-heading { margin-top:16px }
+.time-choices { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px }
+.time-choices .time-option { padding:9px; gap:7px; min-width:0 }
+.time-choices strong { font-size:1.04rem; line-height:1.15 }
+.time-choices small { font-size:.72rem; white-space:nowrap }
+.compact-application .power-fields { gap:8px; grid-template-columns:repeat(auto-fit,minmax(110px,1fr)) }
+.compact-application .power-fields .field { margin:0 }
+.compact-application input[inputmode=decimal] { padding:10px 11px; font-size:1rem }
+.form-extras { display:flex; align-items:center }
+.form-extras button { padding:6px 11px; font-size:.82rem }
+.comment-details { margin:12px 0 9px; color:var(--muted); font-size:.83rem }
+.comment-details summary { cursor:pointer; padding:6px 0 }
+.comment-details textarea { min-height:58px }
+.submit-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px }
+.submit-row .primary { flex:1; min-height:46px }
+.application-summary { display:grid; gap:8px; grid-template-columns:1fr 1fr }
+.application-summary>div { display:grid; gap:4px; background:#141a21; padding:11px; border:1px solid var(--line); border-radius:8px }
+.application-summary strong { overflow-wrap:anywhere }
 @media(max-width:850px) {
   .main-grid,.two { grid-template-columns:1fr }
+  .command-top { grid-template-columns:1fr }
+  .console-stats { grid-template-columns:repeat(2,minmax(0,1fr)) }
   .admin-board { grid-template-columns:repeat(2,minmax(0,1fr)) }
   .board { grid-template-columns:1fr 1fr }
   .board .column.unassigned { grid-column:1/-1 }
@@ -142,6 +211,19 @@ dialog::backdrop { background:#07090dbb }
   .login { margin:20px 0 }
   .toolbar { align-items:stretch }
   .toolbar button { flex:1 }
+  .command-console,.member-console { padding-top:14px;gap:12px }
+  .command-header { display:grid;gap:10px }
+  .command-header .row button { flex:1 }
+  .stat-card { padding:12px; }
+  .stat-card>strong { font-size:1.7rem }
+  .stat-card>small { font-size:.72rem }
+  .event-buttons button { font-size:.79rem; padding:9px }
+  .journal-row { grid-template-columns:84px minmax(0,1fr);gap:8px }
+  .time-choices { grid-template-columns:repeat(3,minmax(0,1fr)) }
+  .time-choices .time-option { display:grid; grid-template-columns:auto minmax(0,1fr); gap:5px; padding:8px 5px }
+  .time-choices small { white-space:normal; line-height:1.2;font-size:.68rem }
+  .compact-application .power-fields { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .application-summary { grid-template-columns:1fr 1fr }
 }
 </style></head>
 <body><main class="wrap"><header class="topbar"><a href="./" class="brand"><div class="crest" aria-hidden="true">♞</div><div><strong>DRAC</strong><small>ШТАБ АЛЬЯНСА · 302</small></div></a><div class="account" id="account"></div></header>
@@ -168,6 +250,7 @@ const powersLabel = powers => (powers||[]).map((value,index)=>`${index+1}: ${num
 const sum = powers => (powers||[]).reduce((total,p)=>total+Number(p),0);
 const stored = () => {try{return sessionStorage.getItem(SESSION_KEY)||'';}catch{return '';}};
 let token=stored(), data=null, section='home', friday=null, mode='login', draft=new Map(), dirty=false, busy=false;
+let draftRevision=0, applicationEdited=false, editingApplication=false, squadCount=2;
 let bootCode = /^#activate=([a-f0-9]{64})$/.exec(location.hash)?.[1]||'';
 if(bootCode) { mode='claim'; history.replaceState(null,'',location.pathname+location.search); }
 function setToken(next) {
@@ -199,7 +282,10 @@ async function refresh({quiet=false}={}) {
   const next=await api('state',friday?{friday}:{});
   data=next;
   if(next.friday)friday=next.friday;
-  if(!dirty)draft=new Map((next.applications||[]).map(app=>[app.member_id,app.team||null]));
+  if(!dirty){
+    draft=new Map((next.applications||[]).map(app=>[app.member_id,app.team||null]));
+    draftRevision=next.revision||0;
+  }
   if(!quiet)render();
   return next;
 }
@@ -208,7 +294,8 @@ async function mutate(action,payload,success) {
   busy=true;
   try {
     await api(action,payload);
-    dirty=false;
+    if(action==='assign'||action==='publish')dirty=false;
+    if(action==='apply'||action==='withdraw'){applicationEdited=false;editingApplication=false;}
     await refresh();
     message(success||'Сохранено.');
   } catch(error) {
@@ -256,14 +343,14 @@ function newsCard(entry,controls=false) {
     ${controls?button('Изменить','edit-entry','',`data-id="${entry.id}"`)+button('Архив','archive','danger',`data-id="${entry.id}"`):''}</div></div>
   </article>`;
 }
-function schedule() {
+function schedule(includeRace=true) {
   const events=data.entries.filter(e=>e.published&&e.kind==='event'&&Date.parse(e.starts_at)>=Date.now()-3*3600000);
   const marker=data.currentFriday;
   const automatic=[
     {title:'Гонка эликсиров · команда A',starts_at:marker+'T11:00:00Z',description:'14:00 МСК · заявки и состав DRAC'},
     {title:'Гонка эликсиров · команда Б',starts_at:marker+'T20:00:00Z',description:'23:00 МСК · заявки и состав DRAC'}
   ].filter(e=>Date.parse(e.starts_at)>=Date.now()-3*3600000);
-  const rows=[...events,...automatic].sort((a,b)=>a.starts_at.localeCompare(b.starts_at));
+  const rows=[...events,...(includeRace?automatic:[])].sort((a,b)=>a.starts_at.localeCompare(b.starts_at));
   return rows.map(e=>`<article class="event"><div class="event-time">${timeLabel(e.starts_at)}<small>${new Date(e.starts_at).toLocaleDateString('ru-RU',{day:'numeric',month:'short',timeZone:'Europe/Moscow'})} · МСК</small></div><div><h3>${escape(e.title)}</h3><div class="hint">Местное время ${escape(localDate(e.starts_at))}</div><p class="event-body">${escape(e.body||e.description||'')}</p>${e.id?(e.unread?button('Прочитано','read','ghost',`data-id="${e.id}"`):''):button('К гонке','race')}</div></article>`).join('')||empty('Ближайшие события пока не назначены.');
 }
 function currentTeam() {
@@ -294,28 +381,34 @@ function publishedBoard() {
       <div class="list">${entries.map(item=>`<article class="player"><strong>${escape(item.nick)}</strong> ${item.member_id===data.me.id?pill('Вы','gold'):''}<p>${powersLabel(item.powers)}</p></article>`).join('')||empty('Состав пуст')}</div></div>`;
   }).join('')}</div>`;
 }
-function race() {
+function applicationPanel() {
   const app=data.myApplication;
   const wanted=app?.preferred||'A';
+  const visibleSquads=Math.max(squadCount,app?.powers?.length||0,2);
+  return `<form id="application-form" class="compact-application">
+        <div class="form-step"><strong>1. Удобное время</strong><small>МСК</small></div>
+        <div class="time-choices">${['A','B','both'].map(key=>`<label class="time-option"><input type="radio" name="preferred" value="${key}" ${wanted===key?'checked':''}><span><strong>${key==='A'?'14:00':key==='B'?'23:00':'Любое'}</strong><small>${key==='A'?'Команда А':key==='B'?'Команда Б':'Оба времени'}</small></span></label>`).join('')}</div>
+        <div class="form-step squad-heading"><strong>2. Мощь отрядов</strong><small>в миллионах (кк)</small></div>
+        <div class="power-fields">${Array.from({length:5},(_,i)=>`<label class="field" data-squad="${i+1}" ${i>=visibleSquads?'hidden':''}><span>Отряд ${i+1}</span><input name="power${i+1}" inputmode="decimal" placeholder="${i===0?'16.7':i===1?'12':'—'}" value="${escape(app?.powers?.[i]??'')}" ${i===0?'required':''}></label>`).join('')}</div>
+        <div class="form-extras" style="margin-top:7px">${visibleSquads<5?button('＋ Добавить отряд','add-squad','ghost'):''}</div>
+        <details class="comment-details" id="application-note" ${app?.note?'open':''}><summary>Комментарий для R4</summary><label class="field"><textarea aria-label="Комментарий для R4" name="note" maxlength="500" placeholder="Необязательно">${escape(app?.note||'')}</textarea></label></details>
+        <div class="submit-row"><button type="submit" class="primary">${app?'Сохранить заявку':'Подать заявку'}</button>${app?button('Отозвать','withdraw','danger'):''}</div>
+      </form>`;
+}
+function race() {
+  const app=data.myApplication;
   return `<section class="hero"><div><h1>Гонка эликсиров</h1><p>Каждую пятницу. Укажите время и мощь каждого отряда в миллионах.</p></div><div class="week">${button('‹','prev-week','ghost','aria-label="Предыдущая пятница"')}<strong>${dateLabel(data.friday)}</strong>${button('›','next-week','ghost','aria-label="Следующая пятница"')}</div></section>
     ${!isCurrent()?'<div class="notice-banner">Вы просматриваете другую неделю. '+button('Ближайшая пятница','current-week')+'</div>':''}
-    <div class="grid main-grid">
-      <section class="panel"><div class="row between"><h2>Моя заявка</h2>${app?pill('Подана','green'):pill('Не подана')}</div>
-      <form id="application-form">
-        <div class="stack">${['A','B','both'].map(key=>`<label class="time-option"><input type="radio" name="preferred" value="${key}" ${wanted===key?'checked':''}><span><strong>${teamNames[key]}</strong><small>${key==='A'?'Команда А':key==='B'?'Команда Б':'Могу участвовать в любой из двух команд'}</small></span></label>`).join('')}</div>
-        <div class="power-fields">${Array.from({length:5},(_,i)=>`<label class="field"><span>Отряд ${i+1} · кк</span><input name="power${i+1}" inputmode="decimal" placeholder="${i===0?'16.7':i===1?'12':'—'}" value="${escape(app?.powers?.[i]??'')}" ${i===0?'required':''}></label>`).join('')}</div>
-        <label class="field"><span>Комментарий для R4 (необязательно)</span><textarea name="note" maxlength="500" placeholder="Например, могу опоздать на 5 минут">${escape(app?.note||'')}</textarea></label>
-        <div class="row"><button type="submit" class="primary">${app?'Обновить заявку':'Подать заявку'}</button>${app?button('Отозвать','withdraw','danger'):''}</div>
-        <p class="hint">Состав увидят все подтверждённые участники после публикации R4.</p>
-      </form></section>
+    <div class="grid main-grid"><section class="panel">${applicationPanel()}</section>
       <section class="panel"><div class="row between"><h2>Моё распределение</h2></div>
       ${currentTeam()?`<h1>${escape(teamNames[currentTeam().team])}</h1><p class="hint">${escape(powersLabel(currentTeam().powers))}</p>`:empty(app?'Распределение ещё не опубликовано для вас.':'Подайте заявку, чтобы попасть в состав.')}
       ${staff()?button('Управление составами','manage-race','primary'):''}</section>
     </div>
     <section class="panel" style="margin-top:14px"><h2>Опубликованные составы</h2>${publishedBoard()}</section>`;
 }
+const teamFor = app => draft.has(app.member_id)?draft.get(app.member_id):app.team||null;
 function playerCard(app) {
-  const team=draft.get(app.member_id);
+  const team=teamFor(app);
   return `<article class="player" draggable="true" data-player="${app.member_id}">
     <div class="row between"><strong>${escape(app.nick)}</strong>${pill(teamNames[app.preferred],app.preferred==='A'?'red':app.preferred==='B'?'blue':'gold')}</div>
     <p>${escape(powersLabel(app.powers))} · ${num(sum(app.powers))} кк всего</p>${app.note?`<p>${escape(app.note)}</p>`:''}
@@ -324,36 +417,56 @@ function playerCard(app) {
 function raceManager() {
   const apps=data.applications||[];
   const groups=[null,'A','B','reserve'];
-  return `<section class="hero"><div><h1>Распределение гонки</h1><p>Перетаскивайте карточки или используйте кнопки. Игроки увидят состав после публикации.</p></div>
-    <div class="week">${button('‹','prev-week','ghost','aria-label="Предыдущая пятница"')}<strong>${dateLabel(data.friday)}</strong>${button('›','next-week','ghost','aria-label="Следующая пятница"')}</div></section>
-    <div class="toolbar"><div class="row">${pill('Заявки · '+apps.length,'gold')}${pill((apps.filter(a=>draft.get(a.member_id)==null).length)+' без команды')}${dirty?pill('Есть изменения','red'):''}</div>
-      <div class="row">${button('Сохранить черновик','save-teams')}${button('Опубликовать составы','publish','primary')}</div></div>
+  return `<div class="control-heading"><div><h2>Гонка эликсиров · распределение</h2><p class="hint">Пятница · A в 14:00, Б в 23:00 по Москве</p></div>
+    <div class="week">${button('‹','prev-week','ghost','aria-label="Предыдущая пятница"')}<strong>${dateLabel(data.friday)}</strong>${button('›','next-week','ghost','aria-label="Следующая пятница"')}</div></div>
+    ${!isCurrent()?'<div class="notice-banner">Выбрана другая неделя. '+button('Ближайшая пятница','current-week')+'</div>':''}
+    <div class="toolbar"><div class="row">${pill('Заявки · '+apps.length,'gold')}${pill((apps.filter(a=>teamFor(a)==null).length)+' без команды')}${dirty?pill('Есть изменения','red'):''}${dirty&&draftRevision!==data.revision?pill('Поступили изменения. Обновите заявки.','red'):''}</div>
+      <div class="row">${button('Обновить заявки','reset-draft','ghost')}${button('Сохранить черновик','save-teams')}${button('Опубликовать составы','publish','primary')}</div></div>
+    ${apps.length?'':'<p class="control-empty">Заявки игроков появятся здесь после выбора времени и мощности отрядов.</p>'}
     <div class="admin-board">
       ${groups.map(team=>{
-        const players=apps.filter(x=>draft.get(x.member_id)===team);
+        const players=apps.filter(x=>teamFor(x)===team);
         return `<section class="column ${team==='A'?'a':team==='B'?'b':'unassigned'}" data-drop-team="${team||''}">
           <div class="colhead"><strong>${escape(teamNames[team])}</strong>${pill(players.length+' чел.')}</div>
           <div class="team-total">Суммарная мощь ${num(players.reduce((total,x)=>total+sum(x.powers),0))} кк</div>
           <div class="list">${players.map(playerCard).join('')||empty('Нет игроков')}</div></section>`;
       }).join('')}
     </div>
-    <section class="panel" style="margin-top:14px"><h2>Последняя опубликованная версия</h2>${publishedBoard()}</section>`;
+    <details class="control-details" id="published-roster"><summary><strong>Опубликованный состав</strong><small>${data.publishedAt?'Обновлено '+mskDate(data.publishedAt)+' МСК':'Пока не опубликован'}</small></summary><div class="detail-body">${publishedBoard()}</div></details>
+    <details class="control-details" id="application-details"><summary><strong>Моя заявка на гонку</strong><small>${data.myApplication?'Подана':'Подать заявку'}</small></summary><div class="detail-body own-application">${applicationPanel()}</div></details>`;
 }
-function entriesPage() {
-  return `<section class="hero"><div><h1>События и объявления</h1><p>Создавайте задания, время сборов и важные новости для всех подтверждённых DRAC.</p></div>
-    <div class="row">${button('Создать объявление','new-entry','primary')}${button('Добавить событие','new-event')}</div></section>
-    <div class="grid two"><section class="panel"><h2>Календарь</h2><div class="stack">${data.entries.filter(e=>e.kind==='event').map(e=>newsCard(e,true)).join('')||empty('Нет событий.')}</div></section>
-    <section class="panel"><h2>Объявления</h2><div class="stack">${data.entries.filter(e=>e.kind==='news').map(e=>newsCard(e,true)).join('')||empty('Нет объявлений.')}</div></section></div>`;
+function memberAction(m) {
+  const allowed=m.id!==data.me.id&&m.role!=='owner'&&(m.role==='member'||data.me.role==='owner');
+  if(!allowed)return m.role==='r4'&&m.status==='pending'?'<small>Подтверждает владелец</small>':'';
+  return m.status==='active'?button('Отозвать','member-status','danger',`data-id="${m.id}" data-next="revoked"`):
+    button('Подтвердить','member-status','primary',`data-id="${m.id}" data-next="active"`)+
+    (m.status==='pending'?button('Отклонить','member-status','ghost',`data-id="${m.id}" data-next="revoked"`):'');
 }
-function membersPage() {
-  const members=data.members||[];
-  return `<section class="hero"><div><h1>Участники DRAC</h1><p>Подтверждение доступа и управление составом штаба.</p></div>${pill(members.filter(m=>m.status==='pending').length+' ожидают','gold')}</section>
-    <section class="panel table-wrap"><table><thead><tr><th>Ник</th><th>Роль</th><th>Статус</th><th>Действие</th></tr></thead><tbody>
-      ${members.map(m=>{
-        const canManage=m.id!==data.me.id&&m.role!=='owner'&&(m.role==='member'||data.me.role==='owner');
-        return `<tr><td><strong>${escape(m.nick)}</strong></td><td>${roleNames[m.role]}</td><td>${pill(m.status==='active'?'Подтверждён':m.status==='pending'?'Ожидает':'Отозван',m.status==='active'?'green':m.status==='pending'?'gold':'red')}</td>
-          <td>${canManage?(m.status==='active'?button('Отозвать','member-status','danger',`data-id="${m.id}" data-next="revoked"`):button('Подтвердить','member-status','primary',`data-id="${m.id}" data-next="active"`)+(m.status==='pending'?button('Отклонить','member-status','danger',`data-id="${m.id}" data-next="revoked"`):'')):m.role==='r4'&&m.status==='pending'?'Подтверждает владелец':'—'}</td></tr>`;
-      }).join('')}</tbody></table></section>`;
+function memberCard(m) {
+  return `<div class="member-row"><div class="member-name"><strong>${escape(m.nick)}</strong>
+    <small>${roleNames[m.role]} · ${m.status==='active'?'Подтверждён':m.status==='pending'?'Ожидает подтверждения':'Доступ отозван'}</small></div>
+    <div class="row">${memberAction(m)}</div></div>`;
+}
+function accessPanel() {
+  const all=data.members||[], pending=all.filter(m=>m.status==='pending');
+  return `<div class="control-heading"><div><h2>Заявки на вступление</h2><p class="hint">Проверьте игровой ник и подтвердите роль.</p></div>${pill(pending.length+' ожидают','gold')}</div>
+    <div class="row access-link">${button('Скопировать ссылку для участников','copy-registration','ghost')}</div>
+    <div class="member-list">${pending.map(memberCard).join('')||'<p class="control-empty">Новых заявок пока нет. После регистрации участник появится здесь.</p>'}</div>
+    <details class="control-details" id="member-roster"><summary><strong>Все участники</strong><small>${all.filter(m=>m.status==='active').length} с доступом · ${all.length} всего</small></summary>
+    <div class="detail-body member-list">${all.map(memberCard).join('')}</div></details>`;
+}
+function eventPanel() {
+  const types=Object.entries(eventTypes).filter(([key])=>key!=='other');
+  return `<div class="control-heading"><div><h2>Создать событие</h2><p class="hint">Выберите тип, укажите время сбора и текст.</p></div>${button('Другое','new-event','ghost')}</div>
+    <div class="event-buttons">${types.map(([key,label])=>`<button data-action="event-preset" data-type="${key}" type="button"><strong>${label}</strong><span>+</span></button>`).join('')}</div>
+    <div class="row" style="margin-top:12px">${button('Написать объявление','new-entry','primary')}</div>`;
+}
+function entriesPanel() {
+  const entries=data.entries||[];
+  return `<div class="control-heading"><div><h2>События и объявления</h2><p class="hint">Опубликованные записи доступны всем подтверждённым DRAC.</p></div>
+    <div class="row">${button('＋ Событие','new-event')}${button('＋ Объявление','new-entry','primary')}</div></div>
+    <div class="grid two"><div class="stack"><h3>События</h3>${entries.filter(e=>e.kind==='event').map(e=>newsCard(e,true)).join('')||empty('Нет созданных событий.')}</div>
+    <div class="stack"><h3>Объявления</h3>${entries.filter(e=>e.kind==='news').map(e=>newsCard(e,true)).join('')||empty('Нет объявлений.')}</div></div>`;
 }
 function journalDetail(item) {
   const d=item.detail||{};
@@ -364,37 +477,108 @@ function journalDetail(item) {
   if(item.action==='save_entry')return d.title+' · '+(d.published?'опубликовано':'черновик');
   return d.title|| (d.friday?dateLabel(d.friday):roleNames[d.role]||'');
 }
-function journalPage() {
-  return `<section class="hero"><div><h1>Журнал изменений</h1><p>Последние действия участников и руководства.</p></div></section><section class="panel table-wrap"><table><thead><tr><th>Время (МСК)</th><th>Кто</th><th>Действие</th><th>Подробности</th></tr></thead><tbody>
-    ${data.journal.map(j=>`<tr><td>${mskDate(j.happened_at)}</td><td>${escape(j.actor)}</td><td>${escape(actionNames[j.action]||j.action)}</td><td>${escape(journalDetail(j))}${j.detail?.previous||j.detail?.current?`<details><summary class="muted">История изменений</summary>${j.detail.previous?`<p class="event-body">Было: ${escape(j.detail.previous.body??powersLabel(j.detail.previous.powers))}</p>`:''}${j.detail.current?`<p class="event-body">Стало: ${escape(j.detail.current.body)}</p>`:''}</details>`:''}</td></tr>`).join('')}</tbody></table>${data.journal.length?'':empty('Записей пока нет.')}${data.journal.length>=200&&!data.journalComplete?button('Загрузить предыдущие записи','older-journal'):''}</section>`;
+function journalCard(j) {
+  return `<div class="journal-row"><span class="journal-time">${mskDate(j.happened_at)} МСК</span><div><strong>${escape(j.actor)} · ${escape(actionNames[j.action]||j.action)}</strong><p class="hint">${escape(journalDetail(j))}</p>
+    ${j.detail?.previous||j.detail?.current?`<details><summary class="muted">История изменений</summary>${j.detail.previous?`<p class="event-body">Было: ${escape(j.detail.previous.body??powersLabel(j.detail.previous.powers))}</p>`:''}${j.detail.current?`<p class="event-body">Стало: ${escape(j.detail.current.body)}</p>`:''}</details>`:''}</div></div>`;
 }
-const pages={home,race,'manage-race':raceManager,entries:entriesPage,members:membersPage,journal:journalPage};
+function journalPanel() {
+  const items=data.journal||[];
+  return `<div class="control-heading"><div><h2>Журнал изменений</h2><p class="hint">Заявки, подтверждения, назначения и обновления записей.</p></div></div>
+    <div class="journal-list">${items.slice(0,5).map(journalCard).join('')||empty('Записей пока нет.')}</div>
+    ${items.length>5?`<details id="journal-history" class="control-details"><summary><strong>Вся история</strong><small>${items.length} загружено</small></summary><div class="detail-body journal-list">${items.slice(5).map(journalCard).join('')}${items.length>=200&&!data.journalComplete?button('Загрузить предыдущие записи','older-journal'):''}</div></details>`:''}`;
+}
+function statCard(label,count,hint,target,alert=false) {
+  return `<button type="button" class="stat-card ${alert?'attention':''}" data-action="jump" data-target="${target}">
+    <span>${escape(label)}</span><strong>${escape(count)}</strong><small>${escape(hint)}</small><span class="stat-arrow" aria-hidden="true">↘</span></button>`;
+}
+function staffConsole() {
+  const members=data.members||[], pending=members.filter(m=>m.status==='pending');
+  const apps=data.applications||[], waiting=apps.filter(a=>teamFor(a)==null).length;
+  const unpublished=data.entries.filter(e=>!e.published).length;
+  return `<div class="command-console">
+    <section class="command-header"><div><div class="console-label">DRAC · УПРАВЛЕНИЕ АЛЬЯНСОМ</div><h1>Пульт управления R4</h1></div>
+      <div class="row">${button('Обновить','refresh','ghost')}${button('＋ Объявление','new-entry','primary')}</div></section>
+    <div class="console-stats">
+      ${statCard('Доступ',pending.length,'Заявки на вступление','control-access',pending.length>0)}
+      ${statCard('Гонка',apps.length,'Подано заявок','control-race')}
+      ${statCard('Без команды',waiting,'Распределить игроков','control-race',waiting>0)}
+      ${statCard('Черновики',unpublished,'Проверить публикации','control-entries',unpublished>0)}
+    </div>
+    <div class="command-top"><section class="panel control-panel" id="control-access">${accessPanel()}</section>
+      <section class="panel control-panel" id="control-create">${eventPanel()}</section></div>
+    <section class="panel control-panel" id="control-race">${raceManager()}</section>
+    <section class="panel control-panel" id="control-entries">${entriesPanel()}</section>
+    <section class="panel control-panel" id="control-journal">${journalPanel()}</section>
+  </div>`;
+}
+function memberConsole() {
+  const app=data.myApplication, assigned=currentTeam();
+  const status=assigned?pill(teamNames[assigned.team],'green'):app?pill('Заявка подана','green'):pill('Заявка не подана');
+  const showForm=!app||editingApplication;
+  return `<div class="member-console">
+    <section class="command-header"><div><div class="console-label">DRAC · ШТАБ АЛЬЯНСА</div><h1>Мой альянс</h1></div>
+      <div class="row">${button('Обновить','refresh','ghost')}</div></section>
+    <section class="panel control-panel compact-race" id="member-race">
+      <div class="control-heading"><div><h2>Гонка эликсиров</h2><p class="hint">Пятница · ${dateLabel(data.friday)}</p></div><div class="row week-mini">${button('‹','prev-week','ghost','aria-label="Предыдущая пятница"')}${button('›','next-week','ghost','aria-label="Следующая пятница"')}</div></div>
+      ${!isCurrent()?'<div class="notice-banner">Выбрана другая неделя. '+button('Ближайшая пятница','current-week')+'</div>':''}
+      <div class="application-status">${status}<small>${assigned?'Руководство опубликовало ваш состав.':app?'Ожидайте распределение R4.':'Выберите время и введите мощь отрядов.'}</small></div>
+      ${showForm?applicationPanel():`<div class="application-summary"><div><span class="muted">Удобное время</span><strong>${escape(teamNames[app.preferred])}</strong></div><div><span class="muted">Мощь отрядов</span><strong>${escape(powersLabel(app.powers))}</strong></div></div>${app.note?`<p class="hint">${escape(app.note)}</p>`:''}<div class="row" style="margin-top:12px">${button('Изменить заявку','edit-application','primary')}${button('Отозвать','withdraw','danger')}</div>`}
+      ${data.publishedAt?`<details class="control-details" id="member-published" open><summary><strong>Составы команд</strong><small>${mskDate(data.publishedAt)} МСК</small></summary><div class="detail-body">${publishedBoard()}</div></details>`:''}
+    </section>
+    <div class="command-top"><section class="panel control-panel"><h2>Ближайшие события</h2><div class="schedule">${schedule(false)}</div></section>
+      <section class="panel control-panel"><div class="row between"><h2>Объявления альянса</h2>${data.entries.filter(e=>e.unread&&e.published).length?pill(data.entries.filter(e=>e.unread&&e.published).length+' новых','gold'):''}</div>
+      <div class="stack">${data.entries.filter(e=>e.published).map(e=>newsCard(e)).join('')||empty('Объявлений пока нет.')}</div></section></div></div>`;
+}
+const pages={home,race};
 function render() {
   if(!data){renderAccess();return;}
   accountBox.innerHTML=`<div><strong>${escape(data.me.nick)}</strong><small>${roleNames[data.me.role]}</small></div>${button('Выйти','logout','ghost')}`;
   if(!active()){renderPending();return;}
-  if(!staff()&&!['home','race'].includes(section))section='home';
-  const tabs=[['home','Обзор'],['race','Гонка']];
-  if(staff())tabs.push(['manage-race','Распределение'],['entries','События и новости'],['members','Доступ'],['journal','Журнал']);
-  nav.hidden=false;
-  nav.innerHTML=tabs.map(([key,label])=>button(label,key,section===key?'active':'')).join('');
-  root.innerHTML=pages[section]();
+  if(staff()){
+    section='home';
+    const openIds=[...root.querySelectorAll('details[id][open]')].map(e=>e.id);
+    const previousForm=applicationEdited?root.querySelector('#application-form'):null;
+    const previousValues=previousForm?Object.fromEntries(new FormData(previousForm)):null;
+    nav.hidden=true; nav.innerHTML='';
+    root.innerHTML=staffConsole();
+    openIds.forEach(id=>{const el=document.getElementById(id);if(el)el.open=true;});
+    if(previousValues){
+      for(const field of root.querySelectorAll('#application-form [name]')){
+        if(field.type==='radio')field.checked=previousValues[field.name]===field.value;
+        else if(Object.hasOwn(previousValues,field.name))field.value=previousValues[field.name];
+      }
+    }
+    return;
+  }
+  section='home';
+  const openIds=[...root.querySelectorAll('details[id][open]')].map(e=>e.id);
+  const previousForm=applicationEdited?root.querySelector('#application-form'):null;
+  const previousValues=previousForm?Object.fromEntries(new FormData(previousForm)):null;
+  nav.hidden=true;nav.innerHTML='';
+  root.innerHTML=memberConsole();
+  openIds.forEach(id=>{const el=document.getElementById(id);if(el)el.open=true;});
+  if(previousValues){
+    for(const field of root.querySelectorAll('#application-form [name]')){
+      if(field.type==='radio')field.checked=previousValues[field.name]===field.value;
+      else if(Object.hasOwn(previousValues,field.name))field.value=previousValues[field.name];
+    }
+  }
 }
 function eventDateValue(value) {
   return value?new Date(Date.parse(value)+3*3600000).toISOString().slice(0,16):'';
 }
-function showEntry(entry,kind='news') {
+function showEntry(entry,kind='news',preset='') {
   const isEvent=(entry?.kind||kind)==='event';
   const dlg=document.querySelector('#editor');
   dlg.innerHTML=`<form id="entry-form">
     <div class="row between"><h2>${entry?'Редактировать':isEvent?'Новое событие':'Новое объявление'}</h2>${button('×','close-dialog','ghost','aria-label="Закрыть"')}</div>
     <input type="hidden" name="id" value="${entry?.id||''}"><input type="hidden" name="expected" value="${entry?.revision||0}"><input type="hidden" name="kind" value="${isEvent?'event':'news'}">
-    ${isEvent?`<label class="field"><span>Тип события</span><select name="eventType">${Object.entries(eventTypes).map(([v,label])=>`<option value="${v}" ${entry?.event_type===v?'selected':''}>${label}</option>`).join('')}</select></label>
+    ${isEvent?`<label class="field"><span>Тип события</span><select name="eventType">${Object.entries(eventTypes).map(([v,label])=>`<option value="${v}" ${(entry?.event_type||preset)===v?'selected':''}>${label}</option>`).join('')}</select></label>
     <label class="field"><span>Начало · МСК</span><input type="datetime-local" name="startsAt" value="${eventDateValue(entry?.starts_at)}" required></label>`:''}
-    <label class="field"><span>Заголовок</span><input name="title" value="${escape(entry?.title||'')}" maxlength="160" required></label>
+    <label class="field"><span>Заголовок</span><input name="title" value="${escape(entry?.title||eventTypes[preset]||'')}" maxlength="160" required></label>
     <label class="field"><span>Текст</span><textarea name="body" maxlength="8000" rows="6">${escape(entry?.body||'')}</textarea></label>
     <label class="time-option"><input type="checkbox" name="published" ${entry?.published?'checked':''}><span>Опубликовать для всего альянса</span></label>
-    <div class="row" style="margin-top:15px"><button type="submit" class="primary">Сохранить</button>${button('Отмена','close-dialog')}</div>
+    <div class="row" style="margin-top:15px"><button type="submit" class="primary">${entry?.published?'Сохранить и опубликовать':'Сохранить черновик'}</button>${button('Отмена','close-dialog')}</div>
     <p id="entry-status" class="status error" role="status"></p></form>`;
   dlg.showModal();
 }
@@ -406,11 +590,11 @@ function setTeam(id,team) {
   }
   draft.set(id,team);dirty=true;render();
 }
-function assignments() {return [...draft].map(([id,team])=>({id,team}));}
-function preventLoss() {return !dirty||confirm('Есть несохранённое распределение. Перейти без сохранения?');}
+function assignments() {return (data.applications||[]).map(app=>({id:app.member_id,team:teamFor(app)}));}
+function preventLoss() {return !(dirty||applicationEdited)||confirm('Есть несохранённые изменения. Перейти без сохранения?');}
 async function changePage(next,resetWeek=false) {
   if(!preventLoss())return;
-  dirty=false;section=next;
+  dirty=false;applicationEdited=false;section=next;
   if(resetWeek)friday=data.currentFriday;
   try{await refresh();message('');}catch(error){message(error.message,true);}
 }
@@ -420,14 +604,36 @@ document.addEventListener('click',async event=>{
   const action=control.dataset.action;
   if(action==='register'||action==='login'){mode=action;render();message('');return;}
   if(action==='logout'){
+    if(!preventLoss())return;
     try {await api('logout');}catch {}
-    setToken('');data=null;dirty=false;section='home';friday=null;mode='login';render();message('');return;
+    setToken('');data=null;dirty=false;applicationEdited=false;section='home';friday=null;mode='login';render();message('');return;
   }
   if(action==='refresh'){try{await refresh();}catch(error){message(error.message,true);}return;}
+  if(action==='jump'){document.getElementById(control.dataset.target)?.scrollIntoView({behavior:'smooth',block:'start'});return;}
+  if(action==='copy-registration'){
+    try {await navigator.clipboard.writeText('https://doctorpis.github.io/302/drac');message('Ссылка скопирована.');}
+    catch {message('Ссылка для участников: https://doctorpis.github.io/302/drac');}
+    return;
+  }
+  if(action==='edit-application'){editingApplication=true;render();return;}
+  if(action==='add-squad'){
+    const form=control.closest('#application-form');
+    const next=form?.querySelector('[data-squad][hidden]');
+    if(next){
+      next.hidden=false;squadCount=Number(next.dataset.squad);
+      applicationEdited=true;next.querySelector('input').focus();
+      if(squadCount>=5)control.hidden=true;
+    }
+    return;
+  }
+  if(action==='reset-draft'){
+    if(dirty&&!confirm('Загрузить актуальные заявки и сбросить несохранённое распределение?'))return;
+    dirty=false;try{await refresh();message('Заявки обновлены.');}catch(error){message(error.message,true);}return;
+  }
   if(Object.hasOwn(pages,action)){await changePage(action,action==='home');return;}
   if(['prev-week','next-week','current-week'].includes(action)){
     if(!preventLoss())return;
-    dirty=false;
+    dirty=false;applicationEdited=false;editingApplication=false;squadCount=2;
     const day=new Date(data.friday+'T00:00:00Z');
     day.setUTCDate(day.getUTCDate()+(action==='prev-week'?-7:7));
     friday=action==='current-week'?data.currentFriday:day.toISOString().slice(0,10);
@@ -436,7 +642,7 @@ document.addEventListener('click',async event=>{
   if(action==='set-team'){setTeam(control.dataset.player,control.dataset.team||null);return;}
   if(action==='save-teams'||action==='publish'){
     if(action==='publish'&&!confirm('Опубликовать текущий состав для всего подтверждённого альянса?'))return;
-    await mutate(action==='publish'?'publish':'assign',{friday,expected:data.revision,assignments:assignments()},action==='publish'?'Составы опубликованы.':'Черновик сохранён.');return;
+    await mutate(action==='publish'?'publish':'assign',{friday,expected:draftRevision,assignments:assignments()},action==='publish'?'Составы опубликованы.':'Черновик сохранён.');return;
   }
   if(action==='withdraw'&&confirm('Отозвать заявку на эту пятницу?')){
     await mutate('withdraw',{friday,expected:data.myApplication?.revision||0},'Заявка отозвана.');return;
@@ -454,6 +660,7 @@ document.addEventListener('click',async event=>{
     await mutate('member_status',{id:control.dataset.id,status:control.dataset.next},'Доступ обновлён.');return;
   }
   if(action==='new-entry'||action==='new-event'){showEntry(null,action==='new-event'?'event':'news');return;}
+  if(action==='event-preset'){showEntry(null,'event',control.dataset.type);return;}
   if(action==='edit-entry'){showEntry(data.entries.find(x=>x.id===control.dataset.id));return;}
   if(action==='close-dialog'){document.querySelector('#editor').close();return;}
   if(action==='archive'){
@@ -502,6 +709,12 @@ document.addEventListener('submit',async event=>{
     finally{busy=false;}
   }
 });
+document.addEventListener('input',event=>{
+  if(event.target.closest('#application-form'))applicationEdited=true;
+  if(event.target.matches('#entry-form [name=published]')){
+    document.querySelector('#entry-form button[type=submit]').textContent=event.target.checked?'Сохранить и опубликовать':'Сохранить черновик';
+  }
+});
 document.addEventListener('dragstart',event=>{
   const player=event.target.closest('[draggable=true][data-player]');
   if(player){event.dataTransfer.setData('text/plain',player.dataset.player);event.dataTransfer.effectAllowed='move';}
@@ -518,7 +731,7 @@ document.addEventListener('drop',event=>{
   const column=event.target.closest('[data-drop-team]');
   if(column){event.preventDefault();column.classList.remove('drop');setTeam(event.dataTransfer.getData('text/plain'),column.dataset.dropTeam||null);}
 });
-window.addEventListener('beforeunload',event=>{if(dirty){event.preventDefault();event.returnValue='';}});
+window.addEventListener('beforeunload',event=>{if(dirty||applicationEdited){event.preventDefault();event.returnValue='';}});
 async function init(){
   if(bootCode){setToken('');render();return;}
   if(token){
@@ -529,7 +742,7 @@ async function init(){
 init();
 setInterval(()=>{
   // Keep the overview and pending screen current without overwriting an editor.
-  if(!token||busy||dirty||document.hidden||document.querySelector('#editor').open||document.activeElement?.matches('input,textarea,select'))return;
+  if(!token||busy||dirty||applicationEdited||document.hidden||document.querySelector('#editor').open||document.activeElement?.matches('input,textarea,select'))return;
   if(!data||data.me.status!=='active'||section==='home')refresh().catch(error=>message(error.message,true));
 },45000);
 </script></body></html>
