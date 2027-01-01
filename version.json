@@ -4,8 +4,14 @@
   "source_fetched_at": "2026-12-20T20:58:46.189057+00:00",
   "lessons": 28,
   "public_records": 57,
-  "sha256": "1f35cd1b053813f0541b9f0bab90c477163972e896867ed32614b28413145f55",
+  "sha256": "c3e2b601a298a5f97f2505badedc216265ad59e237c01d098caa11147868e00a",
   "tolyanNotices": [
+    {
+      "id": "news-kvk-311-2027-01-02",
+      "title": "KvK · 302 атакует 311",
+      "revision": "74a4989d4b5e62d9ae782520ff2a316d487e48bd6fe5be702a99580c36c61320",
+      "route": "#news/ru/kvk-311-2027-01-02"
+    },
     {
       "id": "news-nap-contribution-2026-12-20",
       "title": "NAP § 0. Как определяют места в ТОП-3",
